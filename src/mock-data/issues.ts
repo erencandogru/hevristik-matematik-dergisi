@@ -1,8 +1,8 @@
 import type { Issue } from '@/types';
 
-// PDF dosyası: public/issues/hevristik-matematik-dergisi-pilot-sayi-1.pdf
-// `page` değerleri PDF'teki başlangıç sayfalarıdır; PDF'e bakarak doldurulduğunda
-// okuyucudaki içindekiler/bölüm düğmeleri ilgili sayfaya atlar. `pageCount` toplam sayfa sayısıdır.
+const OZET = 'Özet yazısı yüklenecektir.';
+const PDF = '/issues/hevristik-matematik-dergisi-pilot-sayi-1.pdf';
+
 export const issues: Issue[] = [
   {
     id: 'issue-2026-1',
@@ -10,50 +10,60 @@ export const issues: Issue[] = [
     volume: 1,
     number: 1,
     year: 2026,
-    publishedAt: null,
+    publishedAt: '2027-01-01',
     title: 'Pilot Sayı',
     editorNote: null,
-    coverImage: null,
+    coverImage: '/issues/pilot-sayi-1-kapak.jpg',
     status: 'published',
-    pdfUrl: 'https://mwbttlvqgnjhxgmxirwr.supabase.co/storage/v1/object/public/issues/pilotsayi2027.pdf',
-    pageCount: null,
+    pdfUrl: PDF,
+    pageCount: 15,
     showInArchive: true,
     isDemo: false,
     articles: [
       {
         id: 'a1',
+        slug: 'borsa-neyi-fiyatlar',
         title: 'Borsa Neyi Fiyatlar? Bir Matematik Öğrencisi Gözünden Piyasalar',
-        authors: ['Beycan Emir SEZGİN'],
+        authors: ['Beycan Emir Sezgin'],
         category: 'Finans Matematiği',
-        page: null,
+        page: 3,
+        abstract: OZET,
       },
       {
         id: 'a2',
-        title: "Riemann'ın Mirası, Claude'un Mantığı: Matematikte Yeni Bir Çağ mı Başlıyor?",
-        authors: ['Yunus SERTBAŞ'],
+        slug: 'riemann-claude',
+        title: 'Riemann’ın Mirası, Claude’un Mantığı: Matematikte Yeni Bir Çağ mı Başlıyor?',
+        authors: ['Yunus Sertbaş'],
         category: 'Güncel Matematik',
-        page: null,
+        page: 7,
+        abstract: OZET,
       },
       {
         id: 'a3',
-        title: 'Go Oyunu',
-        authors: ['Sude Naz BULUT'],
+        slug: 'go-oyunu',
+        title: 'Go Oyunu: Binlerce Yıllık Stratejinin Matematiksel Yapısı ve AlphaGo',
+        authors: ['Sude'],
         category: 'Strateji ve Oyun Teorisi',
-        page: null,
+        page: 8,
+        abstract: OZET,
       },
       {
         id: 'a4',
-        title: 'Kâğıttan Uzaya: Origami Küp Yapımı',
-        authors: ['Meltem ILGIN'],
+        slug: 'origami-atolyesi',
+        title: 'Origami Atölyesi: Kâğıttan Küpe 2B’den 3B’ye Matematiksel Katlama',
+        authors: ['Meltem Ilgın'],
         category: 'Origami Atölyesi',
-        page: null,
+        page: 10,
+        abstract: OZET,
       },
       {
         id: 'a5',
-        title: 'Çengel & Kare Bulmaca & Çözüm Anahtarı',
-        authors: ['Umutcan ANDAÇ', 'Kadircan ŞENER'],
+        slug: 'matematik-bulmaca-kosesi',
+        title: 'Matematik Bulmaca Köşesi',
+        authors: ['Umutcan Andaç', 'Kadircan Şener'],
         category: 'Bulmaca Köşesi',
-        page: null,
+        page: 13,
+        abstract: OZET,
       },
     ],
   },
