@@ -54,7 +54,7 @@ export default async function HomePage() {
             <IssueCard issue={currentIssue} />
           </div>
         ) : (
-          <div className="mt-6">
+          <div className="mt-6 max-w-sm">
             <EmptyState title="Henüz yayınlanmış bir dergi sayısı bulunmamaktadır.">
               İlk dergi sayımız yakında yayımlanacaktır.
             </EmptyState>
