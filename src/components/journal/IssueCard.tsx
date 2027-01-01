@@ -13,17 +13,17 @@ export function IssueCard({ issue }: { issue: Issue }) {
   const href = `/sayilar/${issue.slug}`;
   return (
     <article className="card card-lift group flex h-full flex-col overflow-hidden">
-      <Link href={href} className="block overflow-hidden bg-mist-100" aria-label={`${issueLabel(issue)} kapağı`}>
+           <Link href={href} className="flex justify-center bg-mist-100 px-4 pb-4 pt-5" aria-label={`${issueLabel(issue)} kapağı`}>
         {issue.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={issue.coverImage}
             alt={`${issueLabel(issue)} kapağı`}
             loading="lazy"
-            className="aspect-[210/297] w-full object-cover object-top transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+            className="h-56 w-auto rounded-control border border-mist-300 shadow-panel transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="flex aspect-[210/297] items-center justify-center text-ink-muted">Kapak yok</div>
+          <div className="flex h-56 items-center justify-center text-ink-muted">Kapak yok</div>
         )}
       </Link>
       <div className="flex flex-1 flex-col p-5">
