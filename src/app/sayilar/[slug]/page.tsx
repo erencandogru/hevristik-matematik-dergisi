@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { ChevronRight, Download } from 'lucide-react';
+import { ChevronRight, Download, Eye, FileText } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { IssueReader } from '@/components/journal/IssueReader';
-import { Badge, DemoBadge } from '@/components/ui/Badge';
+import { DemoBadge } from '@/components/ui/Badge';
 import { formatMonthYear, issueLabel } from '@/lib/format';
 import { issueService } from '@/services';
 
@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const primary =
-  'inline-flex items-center gap-2 rounded-control bg-navy-900 px-4 py-2 font-semibold text-cream no-underline transition-[transform,background-color] duration-200 hover:bg-navy-700 motion-safe:hover:scale-[1.03]';
+  'inline-flex items-center justify-center gap-2 rounded-control bg-navy-900 px-4 py-2 font-semibold text-cream no-underline transition-[transform,background-color] duration-200 hover:bg-navy-700 motion-safe:hover:scale-[1.03]';
 const outline =
-  'inline-flex items-center gap-2 rounded-control border border-navy-900 px-4 py-2 font-semibold text-navy-900 no-underline transition-[transform,background-color] duration-200 hover:bg-mist-100 motion-safe:hover:scale-[1.03]';
+  'inline-flex items-center justify-center gap-2 rounded-control border border-navy-900 px-4 py-2 font-semibold text-navy-900 no-underline transition-[transform,background-color] duration-200 hover:bg-mist-100 motion-safe:hover:scale-[1.03]';
 
 export default async function IssuePage({ params, searchParams }: Props) {
   const { slug } = await params;
@@ -43,62 +43,69 @@ export default async function IssuePage({ params, searchParams }: Props) {
         <span aria-current="page">{label}</span>
       </nav>
 
-      <header className="mt-6 mb-10 grid gap-8 md:grid-cols-[16rem_1fr]">
-        {issue.coverImage && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={issue.coverImage}
-            alt={`${label} kapağı`}
-            className="w-full max-w-xs rounded-panel border border-mist-300 shadow-panel transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1"
-          />
-        )}
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-gold-700">{formatMonthYear(issue.publishedAt)}</p>
-          <div className="mt-1 flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl sm:text-4xl">{label}</h1>
-            {issue.isDemo && <DemoBadge />}
-          </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Badge>{issue.articles.length} yazı</Badge>
-            {issue.pageCount && <Badge>{issue.pageCount} sayfa</Badge>}
-          </div>
-          {issue.editorNote && <p className="mt-4 max-w-prose">{issue.editorNote}</p>}
+      <div className="mt-6 grid gap-8 lg:grid-cols-[18rem_1fr] lg:items-start">
+        <aside className="card p-5 text-center lg:sticky lg:top-6">
+          {issue.coverImage && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={issue.coverImage}
+              alt={`${label} kapağı`}
+              className="mx-auto w-44 rounded-control border border-mist-300 shadow-panel transition-transform duration-300 ease-out motion-safe:hover:-translate-y-1"
+            />
+          )}
+          <p className="mt-4 text-sm font-semibold uppercase tracking-wide text-gold-700">{formatMonthYear(issue.publishedAt)}</p>
+          <h1 className="mt-1 font-display text-2xl">{label}</h1>
+          {issue.isDemo && (
+            <div className="mt-2">
+              <DemoBadge />
+            </div>
+          )}
+          <p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-ink-muted">
+            <FileText size={16} aria-hidden="true" />
+            {issue.articles.length} içerik
+          </p>
           {issue.pdfUrl && pdfAvailable && (
-            <a href={issue.pdfUrl} download className={`${primary} mt-5`}>
+            <a href={issue.pdfUrl} download className={`${primary} mt-4 w-full uppercase`}>
               <Download size={18} aria-hidden="true" />
-              Tam sayı PDF indir
+              Tam sayı PDF
             </a>
           )}
-        </div>
-      </header>
+        </aside>
 
-      <section aria-labelledby="yazilar" className="mb-12">
-        <h2 id="yazilar" className="text-2xl sm:text-3xl">Bu sayıdaki yazılar</h2>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2">
-          {issue.articles.map((a) => (
-            <li key={a.id} className="card card-lift flex flex-col p-5">
-              <div>
-                <Badge tone="gold">{a.category}</Badge>
-              </div>
-              <h3 className="mt-3 font-display text-xl leading-snug text-navy-900">{a.title}</h3>
-              <p className="mt-1 text-ink-muted">{a.authors.join(', ')}</p>
-              {a.page && <p className="text-sm text-ink-muted">Sayfa {a.page}</p>}
-              <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                <Link href={`/sayilar/${issue.slug}/${a.slug}`} className={primary}>
-                  İncele
-                </Link>
-                {issue.pdfUrl && pdfAvailable && (
-                  <a href={`${issue.pdfUrl}#page=${a.page ?? 1}`} target="_blank" rel="noopener noreferrer" className={outline}>
-                    PDF’te aç
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section aria-labelledby="yazilar">
+          <h2 id="yazilar" className="sr-only">Bu sayıdaki yazılar</h2>
+          <ul className="space-y-4">
+            {issue.articles.map((a) => (
+              <li key={a.id} className="card card-lift flex gap-4 p-5">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy-900 text-cream">
+                  <FileText size={22} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="font-display text-xl leading-snug text-navy-900">{a.title}</h3>
+                  <p className="mt-1 text-ink-muted">{a.authors.join(', ')}</p>
+                  <p className="text-sm text-gold-700">
+                    {a.category}
+                    {a.page ? ` · Sayfa ${a.page}` : ''}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Link href={`/sayilar/${issue.slug}/${a.slug}`} className={primary}>
+                      <Eye size={18} aria-hidden="true" />
+                      İncele
+                    </Link>
+                    {issue.pdfUrl && pdfAvailable && (
+                      <a href={`${issue.pdfUrl}#page=${a.page ?? 1}`} target="_blank" rel="noopener noreferrer" className={outline}>
+                        PDF’te aç
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
-      <h2 className="mb-4 text-2xl sm:text-3xl">Sayıyı oku</h2>
+      <h2 className="mb-4 mt-12 text-2xl sm:text-3xl">Sayıyı oku</h2>
       <IssueReader
         title={label}
         pdfUrl={issue.pdfUrl}
