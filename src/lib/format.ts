@@ -23,3 +23,10 @@ export function formatDateTime(iso: string | null): string {
 export function issueLabel(i: { title: string | null; number: number; year: number }): string {
   return i.title ? `${i.title} (Sayı ${i.number} - ${i.year})` : `Sayı ${i.number} - ${i.year}`;
 }
+const monthYearFormatter = new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric' });
+
+export function formatMonthYear(iso: string | null): string {
+  if (!iso) return 'Belirtilmemiş';
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? 'Belirtilmemiş' : monthYearFormatter.format(d);
+}
