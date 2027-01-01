@@ -26,8 +26,9 @@ export default async function IssuePage({ params, searchParams }: Props) {
   const issue = await issueService.getIssueBySlug(slug);
   if (!issue) notFound();
 
-  const pdfAvailable = issue.pdfUrl ? fs.existsSync(path.join(process.cwd(), 'public', issue.pdfUrl)) : false;
-  const initialPage = Number.parseInt(sayfa ?? '', 10) || 1;
+const pdfAvailable = issue.pdfUrl
+  ? issue.pdfUrl.startsWith('http') || fs.existsSync(path.join(process.cwd(), 'public', issue.pdfUrl))
+  : false;  const initialPage = Number.parseInt(sayfa ?? '', 10) || 1;
   const sectionCount = new Set(issue.articles.map((a) => a.category)).size;
   const label = issueLabel(issue);
 

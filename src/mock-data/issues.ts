@@ -15,7 +15,7 @@ export const issues: Issue[] = [
     editorNote: null,
     coverImage: null,
     status: 'published',
-    pdfUrl: '/issues/hevristik-matematik-dergisi-pilot-sayi-1.pdf',
+    pdfUrl: 'https://mwbttlvqgnjhxgmxirwr.supabase.co/storage/v1/object/public/issues/pilotsayi2027.pdf',
     pageCount: null,
     showInArchive: true,
     isDemo: false,
