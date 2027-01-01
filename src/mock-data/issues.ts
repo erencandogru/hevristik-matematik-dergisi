@@ -10,7 +10,7 @@ export const issues: Issue[] = [
     volume: 1,
     number: 1,
     year: 2026,
-    publishedAt: '2027-01-01',
+    publishedAt: '2026-12-01',
     title: 'Pilot Sayı',
     editorNote: null,
     coverImage: '/issues/pilot-sayi-1-kapak.jpg',
