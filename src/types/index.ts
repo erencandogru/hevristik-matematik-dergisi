@@ -10,10 +10,12 @@ export type Role = 'admin' | 'user';
 /** Bir sayının içindeki yazı. `page`: PDF'te yazının başladığı sayfa (bilinmiyorsa null). */
 export interface IssueArticle {
   id: string;
+  slug: string;
   title: string;
   authors: string[];
   category: SubmissionCategory;
   page: number | null;
+  abstract: string;
 }
 
 export interface Issue {
